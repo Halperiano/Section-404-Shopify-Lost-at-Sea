@@ -6,7 +6,7 @@
 // ========================================
 
 $eye_text         = "OOPS · 404";
-$title_text       = "Lost at Sea";
+$title_text       = "Famicodes Lost at Sea";
 $description_text = "The page drifted away. Give it a shake\nand bring it back to shore.";
 $cta_text         = "Take me home";
 

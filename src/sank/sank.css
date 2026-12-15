@@ -1,6 +1,6 @@
 :root{color-scheme:dark;}
 html,body,#root{margin:0;height:100%;overflow:hidden;background:#06070a;}
-body{font-family:'Inter',system-ui,sans-serif;-webkit-font-smoothing:antialiased;user-select:none;-webkit-user-select:none;}
+body{font-family: inherit;-webkit-font-smoothing:antialiased;user-select:none;-webkit-user-select:none;}
 button{font:inherit;}
 
 .lv-viewport{position:fixed;inset:0;overflow:hidden;background:#06070a;}
@@ -25,7 +25,7 @@ button{font:inherit;}
 .lv-content.grabbing{cursor:grabbing;}
 
 /* ---------- the page on top of the water */
-.lv-overlay{position:absolute;inset:0;pointer-events:none;font-family:'Inter',sans-serif;}
+.lv-overlay{position:absolute;inset:0;pointer-events:none;font-family: inherit;}
 .lv-nav{position:absolute;left:0;right:0;top:0;height:calc(var(--u)*102px);display:flex;align-items:center;justify-content:space-between;
   padding:0 calc(var(--u)*52px) 0 calc(var(--u)*56px);box-sizing:border-box;}
 .lv-logo{display:flex;align-items:center;text-decoration:none;gap:calc(var(--u)*12px);color:#fff;font-weight:600;font-size:calc(var(--u)*23px);letter-spacing:-.015em;pointer-events:auto;}
@@ -234,7 +234,10 @@ html,body{overscroll-behavior:none;}
   height: 100%;
   overflow: hidden;
 }
-
+.lv-viewport,
+.lv-viewport * {
+  font-family: inherit;
+}
 .lv-stage {
   position: absolute;
   inset: 0;
