@@ -12,7 +12,7 @@ import { Effects } from '../engine/fx/Effects';
 import { FACES } from '../styles/fonts';
 import { SoftWater } from './SoftWater';
 import { drawPage, drawPhonePage, PHONE_BAR } from './page';
-import { cardPrint, ctaPrint } from './extras';
+import { ctaPrint } from './extras';
 import type { WinterMode } from './winter/Winter';
 
 /**
@@ -413,7 +413,7 @@ export class SankEngine {
     this.renderFrame(0);
   }
 
-  /** a call to action floating at the front, and a card that sank behind */
+/** The call to action floats at the front of the aquarium. */
   private async buildExtras() {
     const W = this.W;
     const H = this.H;
@@ -495,11 +495,6 @@ export class SankEngine {
     const bw = Math.round(250 * u);
     const bh = Math.round(64 * u);
     add({ id: 'cta', w: bw, h: bh, r: bh / 2, depth: 22 * u, fx: 0.625, y: level + bh * 0.1, density: 0.58, layer: 'front', rest: ['level', 0.1], mat: 'ivory', color: new THREE.Color(config.ctaBackgroundColor), print: ctaPrint(bw, bh, u, pr), angle: 0.04 });
-    // the card sank: it settles on the rocks behind the digits
-    const cw = Math.round(296 * u);
-    const ch = Math.round(196 * u);
-    const cr = 20 * u;
-    add({ id: 'card', w: cw, h: ch, r: cr, depth: 12 * u, fx: 0.355, y: this.floor + ch * 0.9, density: 1.25, layer: 'back', rest: ['floor', 0.9], mat: 'photo', print: await cardPrint(cw, ch, cr, u, pr), angle: -0.12 });
   }
 
   // ---------------------------------------------------------------- loop
