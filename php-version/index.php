@@ -21,6 +21,6 @@ $description_color = "#e4e9ec";
 
 // CTA COLORS
 $cta_background_color = "#f1f2f4";
-$cta_text_color       = "#121314";
+$cta_text_color       = "#121314"; 
 
 ?>
