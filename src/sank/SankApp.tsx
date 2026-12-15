@@ -12,7 +12,6 @@ const MUTE = params.has('mute');
 const PR = params.get('pr') ? Number(params.get('pr')) : undefined;
 const WINTER = params.get('winter');
 
-
 function stageSize(element: HTMLElement) {
   const rect = element.getBoundingClientRect();
 
@@ -22,7 +21,6 @@ function stageSize(element: HTMLElement) {
     scale: 1,
   };
 }
-
 
 function Icon({ d, size = 18 }: { d: string; size?: number }) {
   return (
@@ -69,6 +67,7 @@ export function SankApp() {
     h: 1,
     scale: 1,
   });
+
   const [muted, setMuted] = useState(MUTE);
 
   const toggleMute = useCallback(() => {
@@ -81,15 +80,19 @@ export function SankApp() {
     });
   }, []);
 
-  // Full-screen aquarium initialization.
-  // WindowManager is retained only as the coordinate adapter required by
-  // SankEngine. It no longer represents a visible operating-system window.
+  // Initialize the aquarium inside its own container.
   useEffect(() => {
     let disposed = false;
 
-    const stageEl = stageRef.current!;
-    const win = winRef.current!;
-    const content = contentRef.current!;
+    const stageEl = stageRef.current;
+    const win = winRef.current;
+    const content = contentRef.current;
+
+    if (!stageEl || !win || !content) return;
+
+    const container = stageEl.parentElement;
+
+    if (!container) return;
 
     const wm = new WindowManager(win, stageEl);
     wmRef.current = wm;
@@ -100,34 +103,7 @@ export function SankApp() {
     wm.dockH = 0;
     wm.inset = { l: 0, r: 0, t: 0, b: 0 };
 
-    let st = stageSize();
-
-
-  const fit = () => {
-    st = stageSize(stageEl.parentElement ?? stageEl);
-
-    setStage(st);
-
-    stageEl.style.width = `${st.w}px`;
-    stageEl.style.height = `${st.h}px`;
-    stageEl.style.transform = 'none';
-
-    wm.setStage(st.w, st.h, 1, 0);
-
-    wm.place({
-      x: 0,
-      y: 0,
-      w: st.w,
-      h: st.h,
-    });
-
-    sizeContent();
-  };
-
-  const observer = new ResizeObserver(fit);
-  observer.observe(stageEl.parentElement ?? stageEl);
-
-  fit();
+    let st = stageSize(container);
 
     const sizeContent = () => {
       content.style.width = `${wm.contentW}px`;
@@ -139,7 +115,34 @@ export function SankApp() {
       );
     };
 
+    const fit = () => {
+      st = stageSize(container);
+
+      setStage(st);
+
+      stageEl.style.width = `${st.w}px`;
+      stageEl.style.height = `${st.h}px`;
+      stageEl.style.transform = 'none';
+
+      wm.setStage(st.w, st.h, 1, 0);
+
+      wm.place({
+        x: 0,
+        y: 0,
+        w: st.w,
+        h: st.h,
+      });
+
+      sizeContent();
+    };
+
     wm.onChange = sizeContent;
+
+    const observer = new ResizeObserver(() => {
+      fit();
+    });
+
+    observer.observe(container);
 
     fit();
 
@@ -215,8 +218,10 @@ export function SankApp() {
 
         winter: {
           mode: winter,
-          start: (options?: { frozen?: boolean }) => winter.start(options),
-          thaw: (options?: { instant?: boolean }) => winter.thaw(options),
+          start: (options?: { frozen?: boolean }) =>
+            winter.start(options),
+          thaw: (options?: { instant?: boolean }) =>
+            winter.thaw(options),
           setFreeze: (p: number, options?: { instant?: boolean }) =>
             winter.setFreeze(p, options),
           crack: (x: number, y: number, strength?: number) =>
@@ -228,12 +233,15 @@ export function SankApp() {
           get freeze() {
             return winter.freeze;
           },
+
           get phase() {
             return winter.phase;
           },
+
           get stress() {
             return winter.stress;
           },
+
           get active() {
             return winter.active;
           },
@@ -246,6 +254,7 @@ export function SankApp() {
     return () => {
       disposed = true;
 
+      observer.disconnect();
       window.removeEventListener('resize', onResize);
 
       engineRef.current?.stop();
@@ -258,7 +267,9 @@ export function SankApp() {
   // Direct interaction with the aquarium.
   // No window dragging, tilting, minimizing or maximizing.
   useEffect(() => {
-    const content = contentRef.current!;
+    const content = contentRef.current;
+
+    if (!content) return;
 
     let activeId = -1;
 
@@ -275,6 +286,7 @@ export function SankApp() {
 
     const move = (e: PointerEvent) => {
       const engine = engineRef.current;
+
       if (!engine) return;
 
       if (
@@ -369,7 +381,6 @@ export function SankApp() {
             />
 
             <div className="lv-overlay">
-
               <h1 className="sr-only">Lost at Sea</h1>
 
               <p className="sr-only">
