@@ -51,7 +51,7 @@ $json_config = json_encode(
 
     <title><?= htmlspecialchars($title_text, ENT_QUOTES, 'UTF-8') ?></title>
 
-    <link rel="stylesheet" href="assets/main.css">
+    <link rel="stylesheet" href="assets/main.css?a=<?php echo date("is") ?>">
     <link
     rel="icon"
     href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🌊%3C/text%3E%3C/svg%3E"
@@ -66,7 +66,7 @@ $json_config = json_encode(
         window.LOST_AT_SEA_CONFIG = <?= $json_config ?>;
     </script>
 
-    <script type="module" src="assets/main.js"></script>
+    <script type="module" src="assets/main.js?a=<?php echo date("is") ?>"></script>
 </head>
 
 <body>
