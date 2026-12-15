@@ -50,7 +50,7 @@ export class SoftWater {
   /** with ?mute: no sound until the person presses the button */
   hardMuted: boolean;
   /** overall level */
-  level = 1.15;
+  level = 0;
 
   constructor(hardMuted: boolean) {
     this.hardMuted = hardMuted;
