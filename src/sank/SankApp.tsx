@@ -368,34 +368,6 @@ export function SankApp() {
             />
 
             <div className="lv-overlay">
-              <header className="lv-nav">
-                <a
-                  className="lv-logo"
-                  href="#"
-                  onClick={(e) => e.preventDefault()}
-                >
-                  <Logo />
-                  TideLab
-                </a>
-
-                <nav className="lv-links">
-                  {['Explore', 'Experiments', 'Gallery', 'Docs'].map((label) => (
-                    <a
-                      key={label}
-                      className="lv-link"
-                      href="#"
-                      onClick={(e) => e.preventDefault()}
-                    >
-                      {label}
-                    </a>
-                  ))}
-                </nav>
-
-                <button className="lv-signin">
-                  Get Started
-                  <Icon d="M5 12h14M13 6l6 6-6 6" />
-                </button>
-              </header>
 
               <h1 className="sr-only">Lost at Sea</h1>
 

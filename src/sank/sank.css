@@ -221,3 +221,44 @@ html,body{overscroll-behavior:none;}
   background:linear-gradient(90deg,rgba(150,235,225,.9),rgba(150,235,225,.9)) 0 50%/var(--v,50%) 5px no-repeat,
     linear-gradient(rgba(255,255,255,.18),rgba(255,255,255,.18)) 0 50%/100% 5px no-repeat;}
 .lg.phone .lg-s input::-webkit-slider-thumb{width:26px;height:20px;border-radius:10px;}
+
+
+/* =========================================
+   STANDALONE AQUARIUM - NO APP CHROME
+========================================= */
+
+.lv-viewport {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+.lv-stage {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+.lv-win {
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  border: 0 !important;
+  overflow: hidden;
+  background: #0d0f10;
+}
+
+.lv-content {
+  border-radius: 0 !important;
+  width: 100%;
+  height: 100%;
+}
+
+.lv-overlay {
+  border-radius: 0;
+}
+
+.lv-frost-haze {
+  border-radius: 0;
+}

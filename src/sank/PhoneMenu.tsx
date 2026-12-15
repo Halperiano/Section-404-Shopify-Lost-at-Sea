@@ -139,20 +139,6 @@ export function PhoneMenu({
   return (
     <>
       <div className="lv-scrim" ref={scrimRef} aria-hidden="true" />
-      <header className="lv-nav">
-        <button
-          className="lv-burger"
-          ref={burgerRef}
-          aria-label={open ? 'Close menu' : 'Open menu'}
-          aria-expanded={open}
-          aria-controls="lv-menu"
-          onClick={() => apiRef.current?.toggle()}
-        >
-          <i />
-          <i />
-          <i />
-        </button>
-      </header>
       <nav id="lv-menu" className={`lv-menu${wide ? ' wide' : ''}`} ref={menuRef} aria-label="Menu">
         {LINKS.map((l) => (
           <a key={l} className="lv-menu-item" href="#" onClick={pick}>
