@@ -37,24 +37,6 @@ function Icon({ d, size = 18 }: { d: string; size?: number }) {
   );
 }
 
-function Logo() {
-  return (
-    <svg viewBox="0 0 32 32" aria-hidden="true">
-      <defs>
-        <linearGradient id="lv-a" x1="0" y1="0" x2="1" y2="0">
-          <stop offset="0" stopColor="#7af2df" />
-          <stop offset="1" stopColor="#4cc6f0" />
-        </linearGradient>
-      </defs>
-      <g fill="none" stroke="url(#lv-a)" strokeLinecap="round">
-        <path d="M3 11.5c3.3-3.4 6.7-3.4 10 0s6.7 3.4 10 0c2-2 4-2.6 6-1.6" strokeWidth="3.4" />
-        <path d="M3 18.5c3.3-3.4 6.7-3.4 10 0s6.7 3.4 10 0c2-2 4-2.6 6-1.6" strokeWidth="2.7" opacity=".78" />
-        <path d="M7 25c2.6-2.6 5.4-2.6 8 0s5.4 2.6 8 0" strokeWidth="2.1" opacity=".55" />
-      </g>
-    </svg>
-  );
-}
-
 declare global {
   interface Window {
     sank: unknown;

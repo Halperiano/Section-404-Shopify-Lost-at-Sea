@@ -59,7 +59,7 @@ export function PhoneMenu({
   });
   const menuRef = useRef<HTMLElement>(null);
   const scrimRef = useRef<HTMLDivElement>(null);
-  const [open, setOpen] = useState(false);
+  const [setOpen] = useState(false);
 
   useEffect(() => {
     const burger = burgerRef.current!;
