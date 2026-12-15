@@ -12,13 +12,17 @@ const MUTE = params.has('mute');
 const PR = params.get('pr') ? Number(params.get('pr')) : undefined;
 const WINTER = params.get('winter');
 
-function stageSize() {
+
+function stageSize(element: HTMLElement) {
+  const rect = element.getBoundingClientRect();
+
   return {
-    w: Math.max(1, window.innerWidth),
-    h: Math.max(1, window.innerHeight),
+    w: Math.max(1, rect.width),
+    h: Math.max(1, rect.height),
     scale: 1,
   };
 }
+
 
 function Icon({ d, size = 18 }: { d: string; size?: number }) {
   return (
@@ -60,7 +64,11 @@ export function SankApp() {
   const winterRef = useRef<WinterMode | null>(null);
   const wmRef = useRef<WindowManager | null>(null);
 
-  const [stage] = useState(stageSize);
+  const [stage, setStage] = useState({
+    w: 1,
+    h: 1,
+    scale: 1,
+  });
   const [muted, setMuted] = useState(MUTE);
 
   const toggleMute = useCallback(() => {
@@ -94,21 +102,32 @@ export function SankApp() {
 
     let st = stageSize();
 
-    const fit = () => {
-      st = stageSize();
 
-      stageEl.style.width = `${st.w}px`;
-      stageEl.style.height = `${st.h}px`;
-      stageEl.style.transform = 'none';
+  const fit = () => {
+    st = stageSize(stageEl.parentElement ?? stageEl);
 
-      wm.setStage(st.w, st.h, 1, 0);
-      wm.place({
-        x: 0,
-        y: 0,
-        w: st.w,
-        h: st.h,
-      });
-    };
+    setStage(st);
+
+    stageEl.style.width = `${st.w}px`;
+    stageEl.style.height = `${st.h}px`;
+    stageEl.style.transform = 'none';
+
+    wm.setStage(st.w, st.h, 1, 0);
+
+    wm.place({
+      x: 0,
+      y: 0,
+      w: st.w,
+      h: st.h,
+    });
+
+    sizeContent();
+  };
+
+  const observer = new ResizeObserver(fit);
+  observer.observe(stageEl.parentElement ?? stageEl);
+
+  fit();
 
     const sizeContent = () => {
       content.style.width = `${wm.contentW}px`;

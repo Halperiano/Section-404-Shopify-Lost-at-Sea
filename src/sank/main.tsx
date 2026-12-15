@@ -5,4 +5,9 @@ import './sank.css';
 import './mac.css';
 
 installFonts();
-createRoot(document.getElementById('root')!).render(<SankApp />);
+
+const root = document.querySelector('.lost-at-sea-root');
+
+if (root) {
+  createRoot(root).render(<SankApp />);
+}
