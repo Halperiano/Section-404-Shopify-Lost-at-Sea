@@ -52,7 +52,10 @@ $json_config = json_encode(
     <title><?= htmlspecialchars($title_text, ENT_QUOTES, 'UTF-8') ?></title>
 
     <link rel="stylesheet" href="assets/main.css">
-
+    <link
+    rel="icon"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🌊%3C/text%3E%3C/svg%3E"
+    >
     <style>
         html, body, #root {
             background: <?= htmlspecialchars($background_color, ENT_QUOTES, 'UTF-8') ?>;
