@@ -5,22 +5,68 @@
 // LOST AT SEA - CONFIGURATION
 // ========================================
 
-// TEXT CONTENT
 $eye_text         = "OOPS · 404";
 $title_text       = "Lost at Sea";
 $description_text = "The page drifted away. Give it a shake\nand bring it back to shore.";
 $cta_text         = "Take me home";
 
-// BACKGROUND
 $background_color = "#101416";
 
-// TEXT COLORS
 $eye_color         = "#6fe6d6";
 $title_color       = "#f4f5f6";
 $description_color = "#e4e9ec";
 
-// CTA COLORS
 $cta_background_color = "#f1f2f4";
-$cta_text_color       = "#121314";  
+$cta_text_color       = "#121314";
+
+// ========================================
+// JAVASCRIPT CONFIGURATION
+// ========================================
+
+$config = [
+    'eyeText'              => $eye_text,
+    'titleText'            => $title_text,
+    'descriptionText'     => $description_text,
+    'ctaText'              => $cta_text,
+    'backgroundColor'     => $background_color,
+    'eyeColor'             => $eye_color,
+    'titleColor'           => $title_color,
+    'descriptionColor'     => $description_color,
+    'ctaBackgroundColor'  => $cta_background_color,
+    'ctaTextColor'         => $cta_text_color,
+];
+
+$json_config = json_encode(
+    $config,
+    JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_HEX_AMP
+);
 
 ?>
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title><?= htmlspecialchars($title_text, ENT_QUOTES, 'UTF-8') ?></title>
+
+    <link rel="stylesheet" href="assets/main.css">
+
+    <style>
+        html, body, #root {
+            background: <?= htmlspecialchars($background_color, ENT_QUOTES, 'UTF-8') ?>;
+        }
+    </style>
+
+    <script>
+        window.LOST_AT_SEA_CONFIG = <?= $json_config ?>;
+    </script>
+
+    <script type="module" src="assets/main.js"></script>
+</head>
+
+<body>
+    <div id="root"></div>
+</body>
+</html>

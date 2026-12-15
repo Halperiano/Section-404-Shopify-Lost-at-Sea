@@ -1,11 +1,12 @@
+import { config } from './config';
 /** the words (?eye=…&h1=…&sub1=…&sub2=… swap them: films use it for their title shots) */
 function pageWords() {
   const q = new URLSearchParams(location.search);
+
   return {
-    eye: q.get('eye') ?? 'OOPS · 404',
-    h1: q.get('h1') ?? 'Lost at Sea',
-    sub1: q.get('sub1') ?? 'The page drifted away. Give it a shake',
-    sub2: q.get('sub2') ?? 'and bring it back to shore.',
+    eye: q.get('eye') ?? config.eyeText,
+    h1: q.get('h1') ?? config.titleText,
+    lines: config.descriptionText.split(/\r?\n/),
   };
 }
 
@@ -17,11 +18,7 @@ function backdrop(W: number, H: number, pr: number) {
   const ctx = c.getContext('2d')!;
   ctx.scale(pr, pr);
   // near-black with a faint cool glow behind the headline
-  const bg = ctx.createLinearGradient(0, 0, 0, H);
-  bg.addColorStop(0, '#121416');
-  bg.addColorStop(0.55, '#0d0f10');
-  bg.addColorStop(1, '#0a0b0c');
-  ctx.fillStyle = bg;
+  ctx.fillStyle = config.backgroundColor;
   ctx.fillRect(0, 0, W, H);
   const glow = ctx.createRadialGradient(W * 0.5, H * 0.22, 0, W * 0.5, H * 0.22, W * 0.55);
   glow.addColorStop(0, 'rgba(70,86,96,0.16)');
@@ -50,7 +47,7 @@ const letterSpacing = (ctx: CanvasRenderingContext2D, px: number) => ((ctx as un
  * page (by default, of the tank's height).
  */
 export function drawPage(W: number, H: number, pr: number, unit: number, at: (f: number) => number = (f) => H * f) {
-  const { eye, h1, sub1, sub2 } = pageWords();
+  const { eye, h1, lines } = pageWords();
   const { c, ctx } = backdrop(W, H, pr);
 
   ctx.textAlign = 'center';
@@ -58,13 +55,13 @@ export function drawPage(W: number, H: number, pr: number, unit: number, at: (f:
   const u = unit;
   const spacing = (px: number) => letterSpacing(ctx, px);
   // the small spaced line above: canvas adds the spacing after every letter, so shift by half of one to stay centred
-  ctx.fillStyle = '#6fe6d6';
+  ctx.fillStyle = config.eyeColor;
   ctx.font = `600 ${16 * u}px Inter`;
   const ls = 0.34 * 16 * u;
   spacing(ls);
   ctx.fillText(eye.toUpperCase(), W / 2 + ls / 2, at(0.158));
   // headline, an italic serif
-  ctx.fillStyle = '#f4f5f6';
+  ctx.fillStyle = config.titleColor;
   ctx.font = `italic 400 ${100 * u}px 'Instrument Serif'`;
   spacing(-0.012 * 100 * u);
   ctx.shadowColor = 'rgba(0,0,0,0.35)';
@@ -72,11 +69,12 @@ export function drawPage(W: number, H: number, pr: number, unit: number, at: (f:
   ctx.fillText(h1, W / 2, at(0.282));
   ctx.shadowBlur = 0;
   // the two lines under it
-  ctx.fillStyle = 'rgba(228,233,236,0.9)';
+  ctx.fillStyle = config.descriptionColor;
   ctx.font = `400 ${24 * u}px Inter`;
   spacing(-0.006 * 24 * u);
-  ctx.fillText(sub1, W / 2, at(0.348));
-  ctx.fillText(sub2, W / 2, at(0.392));
+  lines.forEach((line, i) => {
+    ctx.fillText(line, W / 2, at(0.348 + i * 0.044));
+  });
   return c;
 }
 
@@ -92,7 +90,7 @@ export const PHONE_BAR = { portrait: 52, landscape: 44 };
  * between them and the water.
  */
 export function drawPhonePage(W: number, H: number, pr: number, top: number, bottom: number) {
-  const { eye, h1, sub1, sub2 } = pageWords();
+  const { eye, h1, lines: descriptionLines } = pageWords();
   const { c, ctx } = backdrop(W, H, pr);
   const avail = Math.max(40, bottom - top);
   const pad = Math.max(16, W * 0.06);
@@ -106,7 +104,7 @@ export function drawPhonePage(W: number, H: number, pr: number, top: number, bot
   const subFont = (s: number) => `400 ${s}px Inter`;
   // the headline as wide as the screen allows (a little under 100 px tall at most)
   let hf = Math.min(96, room / (widthAt(h1Font(100), -1.2, h1) / 100));
-  const one = `${sub1} ${sub2}`;
+  const one = descriptionLines.join(' ');
   let ef = 0;
   let sf = 0;
   let lines: string[] = [];
@@ -118,7 +116,9 @@ export function drawPhonePage(W: number, H: number, pr: number, top: number, bot
     ef = Math.max(11, Math.min(14, hf * 0.165));
     sf = Math.max(13.5, Math.min(17, hf * 0.19));
     // one line when it fits (a phone on its side), else the page's own two
-    lines = widthAt(subFont(sf), -0.006 * sf, one) <= room ? [one] : [sub1, sub2];
+    lines = widthAt(subFont(sf), -0.006 * sf, one) <= room
+  ? [one]
+  : descriptionLines;
     const widest = Math.max(...lines.map((l) => widthAt(subFont(sf), -0.006 * sf, l)));
     if (widest > room) sf *= room / widest;
     gapH = hf * 0.98;

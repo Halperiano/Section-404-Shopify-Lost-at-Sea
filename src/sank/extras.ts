@@ -1,3 +1,4 @@
+import { config } from './config';
 import { wallpaperUrl } from '../art/art';
 
 /**
@@ -23,13 +24,13 @@ export function ctaPrint(w: number, h: number, u: number, pr: number) {
   cv.height = Math.ceil(h * pr);
   const c = cv.getContext('2d')!;
   c.scale(pr, pr);
-  const label = 'Take me home';
+  const label = config.ctaText;
   c.font = `600 ${21 * u}px Inter`;
   const tw = c.measureText(label).width;
   const r = h * 0.33;
   const gap = 14 * u;
   const x0 = (w - (tw + gap + r * 2)) / 2;
-  c.fillStyle = '#121314';
+  c.fillStyle = config.ctaTextColor;
   c.textBaseline = 'middle';
   c.fillText(label, x0, h / 2 + 0.5 * u);
   // an arrow in a dark disc
@@ -37,7 +38,7 @@ export function ctaPrint(w: number, h: number, u: number, pr: number) {
   c.beginPath();
   c.arc(cx, h / 2, r, 0, Math.PI * 2);
   c.fill();
-  c.strokeStyle = '#f4f5f7';
+  c.strokeStyle = config.ctaBackgroundColor;
   c.lineWidth = 2.4 * u;
   c.lineCap = 'round';
   c.lineJoin = 'round';
